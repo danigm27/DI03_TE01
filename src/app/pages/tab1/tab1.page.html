@@ -1,0 +1,28 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Mis Noticias
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-segment (ionChange)="noticiaCambiada($event)" value="{{ categoriaSeleccionada }}">
+    <ion-segment-button *ngFor="let cat of categorias" [value]="cat.value">
+      {{ cat.label | titlecase }}
+    </ion-segment-button>
+  </ion-segment>
+
+  <ion-list *ngFor="let noticia of listaNoticias">
+    <ion-item>
+      <ion-checkbox color="primary" slot="start" [checked]="seleccionado(noticia)" (ionChange)="checkNoticia($event, noticia)"></ion-checkbox>
+      <ion-label color="primary" class="ion-text-wrap">
+        <h3>{{ noticia.source.name}} </h3>
+        <p> {{ noticia.title}} </p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  
+</ion-content>
+​
